@@ -4,7 +4,7 @@ import Desktop from "../../Components/Desktop/Desktop";
 import Mobile from "../../Components/Mobile/Mobile";
 import { useState } from "react";
 
-const Navbar = ({cart, setCart}) => {
+const Navbar = ({cart, setCart, setShowCart}) => {
 
     const [isOpen, setIsOpen] = useState(false);
   return (
@@ -17,9 +17,9 @@ const Navbar = ({cart, setCart}) => {
                 </div>
 
                 <div className="header_right">
-                    <Desktop isOpen = {isOpen} setIsOpen={setIsOpen} cart = {cart} setCart={setCart}/> 
+                    <Desktop isOpen = {isOpen} setIsOpen={setIsOpen} cart = {cart} setCart={setCart} setShowCart={setShowCart}/> 
 
-                    <Mobile isOpen = {isOpen} setIsOpen={setIsOpen}></Mobile>
+                    <Mobile isOpen = {isOpen} setIsOpen={setIsOpen} cart = {cart} setCart={setCart} setShowCart={setShowCart}/>
                 </div>
             </div>
         </div>

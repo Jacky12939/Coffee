@@ -1,7 +1,7 @@
 import { CiShoppingCart } from "react-icons/ci";
 import { IoStarSharp } from "react-icons/io5";
 
-export const Popular = () => {
+export const Popular = ({addToCart}) => {
 
     const popular = [
         {
@@ -61,7 +61,7 @@ export const Popular = () => {
                                         <button>hot</button>
                                         <button>col</button>
                                     </div>
-                                    <button className="common_cart"><CiShoppingCart fontSize='1.5rem' color="#fff"/></button>
+                                    <button className="common_cart" onClick={() => addToCart(item)}><CiShoppingCart fontSize='1.5rem' color="#fff"/></button>
                                 </div>
                             </div>
                         </div>))

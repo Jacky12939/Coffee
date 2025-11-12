@@ -20,7 +20,7 @@
                             drinks. our main product is mode with a secret recipe and
                             available in sores worldwide
                         </p>
-                        <button className="cpmmon_btn">get your coffee</button>
+                        <button className="common_btn">get your coffee</button>
                     </div>
                 </div>
             </div>

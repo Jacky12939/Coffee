@@ -1,10 +1,10 @@
 
 import { CiSearch, CiShoppingCart } from "react-icons/ci";
 import { IoMdClose } from "react-icons/io";
-import { Link, NavLink } from "react-router-dom";
+import { Link, } from "react-router-dom";
 
 
-const Mobile = ({isOpen, setIsOpen}) => {
+const Mobile = ({isOpen, setIsOpen, cart = [], setShowCart }) => {
 
 
 
@@ -14,16 +14,13 @@ const Mobile = ({isOpen, setIsOpen}) => {
       <button onClick={() => setIsOpen(!isOpen)} className="d-block d-lg-none"><IoMdClose fontSize ='2rem' color= "#ffffff"/></button>
         
       <nav className=" d-flex d-lg-none flex-column align-items-center gap-4 navigationbar" >
-        <a href="#banner" className={({isActive}) => { 
-          return  isActive ? 'active' : ''}}>
+        <a href="#banner" >
           home
         </a>
-         <a href="#about" className={({isActive}) => { 
-          return  isActive ? 'active' : ''}}>
+         <a href="#about" >
           about
         </a>
-        <a href="#produit" className={({isActive}) => { 
-          return  isActive ? 'active' : ''}}>
+        <a href="#produit" >
           Our Product
         </a>
          
@@ -35,7 +32,16 @@ const Mobile = ({isOpen, setIsOpen}) => {
             <button> <CiSearch fontSize ='1.5rem' color= "#000000"/> </button>
         </form>
 
-        <button> <Link className="cart_icon"><CiShoppingCart fontSize ='2rem' color= "#000000"/></Link></button>
+        <div className="position-relative" onClick={() => setShowCart(true)}>
+          <Link className=" cart-icon">
+            <CiShoppingCart fontSize ='2rem' color= "#000000"/>
+          </Link>
+          {
+            cart.length > 0 &&(
+              <span className="cart_count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{cart.length}</span>
+            )
+          }
+        </div>
       </div>
     </div>
   )

@@ -2,22 +2,20 @@
 
 import { CiSearch, CiShoppingCart } from "react-icons/ci";
 import { FaBarsStaggered } from "react-icons/fa6";
-import { Link, NavLink } from "react-router-dom";
+import { Link,  } from "react-router-dom";
 
- const Desktop = ({isOpen, setIsOpen, cart = []}) => {
+ const Desktop = ({isOpen, setIsOpen, cart = [], setShowCart }) => {
   return (
     <div className="d-flex align-items-center gap-5">
 
       <nav className=" d-none d-lg-flex align-items-center gap-4 navigationbar" >
-        <NavLink to= '/' className={({isActive}) => { 
-          return  isActive ? 'active' : ''
-        }}>home</NavLink>
-         <a href="#about" className={({isActive}) => { 
-          return  isActive ? 'active' : ''}}>
+        <a href="#banner" className="focus" >
+          home
+        </a>
+         <a href="#about" >
           about
         </a>
-        <a href="#produit" className={({isActive}) => { 
-          return  isActive ? 'active' : ''}}>
+        <a href="#produit" >
           Our Product
         </a>
          
@@ -29,7 +27,7 @@ import { Link, NavLink } from "react-router-dom";
             <button> <CiSearch fontSize ='1.5rem' color= "#000000"/> </button>
         </form>
 
-        <div className="position-relative">
+        <div className="position-relative" onClick={() => setShowCart(true)}>
           <Link className=" cart-icon">
             <CiShoppingCart fontSize ='2rem' color= "#000000"/>
           </Link>

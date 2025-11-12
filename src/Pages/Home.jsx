@@ -13,6 +13,7 @@ const Home = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [cart, setCart] = useState([]);
+  const [showCart, setShowCart] = useState(false);
 
   const addToCart = (product) => {
     setCart((prevCart) => {
@@ -27,17 +28,28 @@ const Home = () => {
     });
   };
 
+  const removeFromCart = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  };
+
+   const getTotal = () => {
+    return cart.reduce((total, item) => {
+      const price = parseFloat(item.price);
+      return total + price * (item.quantity || 1);
+    }, 0);
+  };
+
   return (
     <div>
       <div>
-        <Navbar cart={cart} setCart={setCart}></Navbar>
+        <Navbar cart={cart} setCart={setCart} setShowCart={setShowCart}></Navbar>
       </div>
 
       <div>
         <Banner></Banner>
 
 
-        <Popular></Popular>
+        <Popular cart={cart}  addToCart = {addToCart}/>
 
 
         <Delivery></Delivery> 
@@ -46,10 +58,17 @@ const Home = () => {
         <About ></About>
 
 
-        <Special addToCart = {addToCart}/>
+        <Special cart={cart} addToCart = {addToCart}/>
 
 
-        <Cart cart={cart} />
+        {showCart && (
+          <Cart
+            cart={cart}
+            removeFromCart={removeFromCart}
+            getTotal={getTotal}
+            setShowCart={setShowCart}
+          />
+        )}
         
 
         <Review></Review>
