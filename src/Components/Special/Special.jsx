@@ -1,7 +1,11 @@
 
 import { CiShoppingCart } from "react-icons/ci";
 import { IoStarSharp } from "react-icons/io5";
+import ConfirmCart from "../ConfirmCart/ConfirmCart";
+import { useState } from "react";
  const Special = ({addToCart}) => {
+    const [openConfirmCart, setOpenConfirmCart] = useState(false);
+    const [selectedItem, setSelectedItem] = useState(null);
 
     const specials = [
         {
@@ -86,8 +90,28 @@ import { IoStarSharp } from "react-icons/io5";
                                         <div className=" popular_veriant d-flex align-items-center gap-3">
                                             <p>{item?.description}</p>
                                         </div>
-                                        <button className="common_cart" onClick={() => addToCart(item)}><CiShoppingCart fontSize='1.5rem' color="#fff"/></button>
+                                        <button className="common_cart" 
+                                            onClick={() => {
+                                                setSelectedItem(item);
+                                                setOpenConfirmCart(true);
+                                            }}
+                                        >
+                                            <CiShoppingCart fontSize='1.5rem' color="#fff"/>
+                                        </button>
                                     </div>
+
+                                   
+
+                                    <ConfirmCart 
+                                        isOpen={openConfirmCart}
+                                        title="Ajouter au panier"
+                                        message={`Voulez-vous ajouter "${selectedItem?.title}" au panier ?`}
+                                        onCancel={() => setOpenConfirmCart(false)}
+                                        onConfirm={() => {
+                                            addToCart(selectedItem);
+                                            setOpenConfirmCart(false);
+                                        }}
+                                    />
                                 </div>
                             </div>))
                        } 

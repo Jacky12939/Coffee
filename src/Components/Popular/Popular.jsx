@@ -1,7 +1,12 @@
 import { CiShoppingCart } from "react-icons/ci";
 import { IoStarSharp } from "react-icons/io5";
+import{useState} from "react"
+import ConfirmCart from "../ConfirmCart/ConfirmCart";
 
 export const Popular = ({addToCart}) => {
+
+    const [openConfirmCart, setOpenConfirmCart] = useState(false);
+    const [selectedItem, setSelectedItem] = useState(null);
 
     const popular = [
         {
@@ -59,9 +64,28 @@ export const Popular = ({addToCart}) => {
                                 <div className="d-flex align-items-center justify-content-between">
                                     <div className=" popular_veriant d-flex align-items-center gap-3">
                                         <button>hot</button>
-                                        <button>col</button>
+                                        <button>cold</button>
                                     </div>
-                                    <button className="common_cart" onClick={() => addToCart(item)}><CiShoppingCart fontSize='1.5rem' color="#fff"/></button>
+                                    <button className="common_cart" 
+                                        onClick={() =>{
+                                            setSelectedItem(item);
+                                            setOpenConfirmCart(true);
+                                        }
+                                        }>
+                                        <CiShoppingCart fontSize='1.5rem' color="#fff"/>
+                                    </button>
+
+                                    <ConfirmCart 
+                                        isOpen={openConfirmCart}
+                                        title="Ajouter au panier"
+                                        message={`Voulez-vous ajouter "${selectedItem?.title}" au panier ?`}
+                                        onCancel={() => setOpenConfirmCart(false)}
+                                        onConfirm={() => {
+                                            addToCart(selectedItem);
+                                            setOpenConfirmCart(false);
+                                        }}
+                                    />
+
                                 </div>
                             </div>
                         </div>))

@@ -9,43 +9,43 @@ import Slider from "react-slick";
             id:1,
             name:"jane cooper",
             review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im1png"
+            image:"./src/assets/im1.png"
         },
         {
             id:2,
             name:"john",
             review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im2.png"
+            image:"./src/assets/im2.png"
         },
         {
             id:3,
             name:"azura",
             review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im3.png"
+            image:"./src/assets/im3.png"
         },
         {
             id:4,
+            name:"toto",
+            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
+            image:"./src/assets/im4.png"
+        },
+        {
+            id:5,
+            name:"joyce",
+            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
+            image:"./src/assets/im5.png"
+        },
+        {
+            id:6,
+            name:"zara",
+            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
+            image:"./src/assets/im6.png"
+        },
+        {
+            id:7,
             name:"tom",
             review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im4.png"
-        },
-        {
-            id:2,
-            name:"john",
-            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im5.png"
-        },
-        {
-            id:3,
-            name:"azura",
-            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im6.png"
-        },
-        {
-            id:4,
-            name:"tom",
-            review:"Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, quae.",
-            image:"./assets/im7.png"
+            image:"./src/assets/im7.png"
         }
     ]
 
@@ -96,7 +96,7 @@ import Slider from "react-slick";
                     <div className="review_img">
                         <img src={item?.image} alt={item?.name}/>
                     </div>
-                    <div className="review_info">
+                    <div className=" review_info">
                         <h3>{item.name}</h3>
                         <p>{item.review}</p>
                     </div>
